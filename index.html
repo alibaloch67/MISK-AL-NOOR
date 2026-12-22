@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MISK-AL-NOOR | Luxury Perfumes</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -14,7 +13,7 @@ header{background:#090806;border-bottom:2px solid #bd9134;padding:18px;text-alig
 .logo{font-size:28px;letter-spacing:4px}
 .tagline{color:#ddd;font-size:13px;margin-top:6px}
 nav{margin-top:15px}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
 nav a:hover{color:#e9bd51}
 .hero{min-height:380px;padding:55px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,#39270c,#080706 70%)}
 .hero h2{font-size:clamp(35px,6vw,60px);color:#f3c65b;margin-bottom:18px}
@@ -29,12 +28,10 @@ nav a:hover{color:#e9bd51}
 .product{width:290px;background:linear-gradient(145deg,#20190d,#0d0b08);border:1px solid #c79b3d;border-radius:12px;padding:20px;transition:.3s}
 .product:hover{transform:translateY(-6px);box-shadow:0 0 25px #98702288}
 .bottle{height:190px;overflow:hidden;margin-bottom:15px}
-.bottle img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:.4s}
-.product:hover img{transform:scale(1.05)}
+.bottle img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .product h3{font-size:24px;margin:10px}
 .product p{color:#ddd;margin:12px 0}
 .price{font-size:22px;color:#f4cd69!important;font-weight:bold}
-.quantity{width:65px;padding:9px;background:#17130c;color:white;border:1px solid #c79b3d;border-radius:5px;margin:8px}
 .cart,.delivery{width:90%;max-width:650px;margin:35px auto;padding:25px;text-align:center;background:#17130c;border:1px solid #c79b3d;border-radius:12px}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;color:white;padding:12px 0;border-bottom:1px solid #554526}
 .remove-btn{background:#852d25;color:white;border:0;padding:7px;border-radius:5px;cursor:pointer}
@@ -46,13 +43,19 @@ nav a:hover{color:#e9bd51}
 .review{background:#17130c;border:1px solid #bd9134;border-radius:10px;padding:22px;width:260px;color:#eee}
 .stars{color:#f4c64f;font-size:22px;margin-bottom:10px}
 .demo{font-size:11px;color:#aaa;margin-top:10px}
+.contact{text-align:center;padding:55px 20px;background:linear-gradient(145deg,#17130c,#080706);border-top:1px solid #bd9134}
+.contact h2{color:#edc35c;font-size:32px;margin-bottom:12px}
+.contact p{color:#ddd;margin:12px 0}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:25px 0}
+.contact-links a{color:#f5d477;border:1px solid #bd9134;padding:13px 20px;border-radius:8px;text-decoration:none;transition:.3s}
+.contact-links a:hover{background:#bd9134;color:#080706}
 footer{text-align:center;border-top:1px solid #bd9134;padding:25px;color:#c7a95e}
 #details,#imagePreview,#confirmation{display:none;position:fixed;inset:0;background:#000e;z-index:99;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal{background:#17130c;border:1px solid #bd9134;border-radius:12px;padding:30px;text-align:center;max-width:430px;width:100%;color:white}
 .modal h2{color:#f4c65f;margin-bottom:15px}
 .close{float:right;color:white;font-size:26px;cursor:pointer}
 #previewImage{max-width:90%;max-height:80vh;object-fit:contain}
-.whatsapp{position:fixed;bottom:20px;right:20px;background:#168c48;color:white;border-radius:50px;padding:15px;text-decoration:none;font-family:Arial;font-weight:bold;z-index:20;box-shadow:0 3px 15px #000}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#168c48;color:white;border-radius:50px;padding:15px;text-decoration:none;font-family:Arial;font-weight:bold;z-index:20}
 .empty{color:#aaa;padding:15px}
 @media(max-width:600px){
 .logo{font-size:21px}
@@ -63,7 +66,6 @@ nav a{display:inline-block;margin:7px 5px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -74,6 +76,7 @@ nav a{display:inline-block;margin:7px 5px}
 <a href="#collection">Collection</a>
 <a href="#cart">Cart</a>
 <a href="#about">About</a>
+<a href="#contact">Contact</a>
 </nav>
 </header>
 
@@ -86,17 +89,11 @@ nav a{display:inline-block;margin:7px 5px}
 <section class="collection" id="collection">
 <h2 class="section-title">Our Luxury Collection</h2>
 <p class="subtitle">Find your signature fragrance.</p>
+<input class="search" id="search" placeholder="🔍 Search your perfume..." oninput="searchProducts()">
 
-<input class="search" id="search"
-placeholder="🔍 Search your perfume..."
-oninput="searchProducts()">
-
-<div class="products" id="products">
-
+<div class="products">
 <div class="product" data-name="Misk Royal">
-<div class="bottle">
-<img src="misk-royal.png" alt="Misk Royal" onclick="showImage(this.src)">
-</div>
+<div class="bottle"><img src="misk-royal.png" alt="Misk Royal" onclick="showImage(this.src)"></div>
 <h3>Misk Royal</h3>
 <p>Elegant and unforgettable fragrance.</p>
 <p class="price">Rs. 1,500</p>
@@ -105,9 +102,7 @@ oninput="searchProducts()">
 </div>
 
 <div class="product" data-name="Noor Oud">
-<div class="bottle">
-<img src="noor-oud.png" alt="Noor Oud" onclick="showImage(this.src)">
-</div>
+<div class="bottle"><img src="noor-oud.png" alt="Noor Oud" onclick="showImage(this.src)"></div>
 <h3>Noor Oud</h3>
 <p>A rich and luxurious oud fragrance.</p>
 <p class="price">Rs. 2,000</p>
@@ -116,37 +111,30 @@ oninput="searchProducts()">
 </div>
 
 <div class="product" data-name="Golden Musk">
-<div class="bottle">
-<img src="golden-musk.png" alt="Golden Musk" onclick="showImage(this.src)">
-</div>
+<div class="bottle"><img src="golden-musk.png" alt="Golden Musk" onclick="showImage(this.src)"></div>
 <h3>Golden Musk</h3>
 <p>A smooth and captivating musk fragrance.</p>
 <p class="price">Rs. 1,800</p>
 <button class="btn" onclick="showDetails('Golden Musk','A smooth and captivating musk fragrance.','1800')">Details</button>
 <button class="btn" onclick="addToCart('Golden Musk',1800)">Add to Cart</button>
 </div>
-
 </div>
 <p id="noResults" class="empty" style="display:none">No perfume found.</p>
 </section>
 
 <section class="cart" id="cart">
 <h2 class="section-title">Your Shopping Cart</h2>
-<div id="cartItems">
-<p class="empty">Your cart is empty.</p>
-</div>
+<div id="cartItems"><p class="empty">Your cart is empty.</p></div>
 <h3 id="cartTotal">Total: Rs. 0</h3>
 </section>
 
 <section class="delivery">
 <h2 class="section-title">Delivery Details</h2>
-<p class="subtitle">Enter your details to prepare your order.</p>
-
+<p class="subtitle">Enter details to prepare your order.</p>
 <input id="customerName" placeholder="Customer Name">
 <input id="customerPhone" type="tel" placeholder="Phone Number">
 <input id="customerCity" placeholder="City">
 <textarea id="customerAddress" placeholder="Delivery Address"></textarea>
-
 <button class="btn" onclick="reviewOrder()">Review My Order</button>
 </section>
 
@@ -154,21 +142,9 @@ oninput="searchProducts()">
 <h2 class="section-title">Customer Reviews</h2>
 <p class="subtitle">Sample review layout — replace with genuine customer feedback.</p>
 <div class="review-grid">
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Sample review for Misk Royal.</p>
-<p class="demo">Demo — not a real customer testimonial.</p>
-</div>
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Sample review for Noor Oud.</p>
-<p class="demo">Demo — not a real customer testimonial.</p>
-</div>
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Sample review for Golden Musk.</p>
-<p class="demo">Demo — not a real customer testimonial.</p>
-</div>
+<div class="review"><div class="stars">★★★★★</div><p>Sample review for Misk Royal.</p><p class="demo">Demo — not a real customer testimonial.</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>Sample review for Noor Oud.</p><p class="demo">Demo — not a real customer testimonial.</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>Sample review for Golden Musk.</p><p class="demo">Demo — not a real customer testimonial.</p></div>
 </div>
 </section>
 
@@ -176,6 +152,20 @@ oninput="searchProducts()">
 <h2>About MISK-AL-NOOR</h2>
 <p>Experience the elegance of luxury fragrances.</p>
 <p>Fragrance Beyond Elegance.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Connect With Us</h2>
+<p>Stay connected with MISK-AL-NOOR.</p>
+<div class="contact-links">
+<a href="mailto:Alibaloch41222@gmail.com">✉ Email Us</a>
+<a href="https://facebook.com/Miskalnoor787" target="_blank" rel="noopener">f Facebook</a>
+<a href="https://www.tiktok.com/@miskalnoor786" target="_blank" rel="noopener">♪ TikTok</a>
+<a href="https://wa.me/923262937925" target="_blank" rel="noopener">☎ WhatsApp</a>
+</div>
+<p>Email: Alibaloch41222@gmail.com</p>
+<p>WhatsApp: 03262937925</p>
+<p>Instagram: Coming Soon</p>
 </section>
 
 <footer>
@@ -215,8 +205,8 @@ let cart=[];
 
 function addToCart(name,price){
 let item=cart.find(x=>x.name===name);
-if(item){item.quantity++;}
-else{cart.push({name,price,quantity:1});}
+if(item)item.quantity++;
+else cart.push({name,price,quantity:1});
 updateCart();
 alert(name+" added to cart!");
 }
@@ -224,7 +214,6 @@ alert(name+" added to cart!");
 function updateCart(){
 let box=document.getElementById("cartItems");
 let total=0;
-
 if(cart.length===0){
 box.innerHTML='<p class="empty">Your cart is empty.</p>';
 }else{
@@ -232,8 +221,7 @@ box.innerHTML="";
 cart.forEach((item,index)=>{
 let subtotal=item.price*item.quantity;
 total+=subtotal;
-box.innerHTML+=`
-<div class="cart-item">
+box.innerHTML+=`<div class="cart-item">
 <span>${item.name} x ${item.quantity}</span>
 <span>Rs. ${subtotal}</span>
 <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
@@ -266,45 +254,29 @@ document.getElementById("detailDescription").innerText=description;
 document.getElementById("detailPrice").innerText="Rs. "+price;
 document.getElementById("details").style.display="flex";
 }
-
-function closeDetails(){
-document.getElementById("details").style.display="none";
-}
+function closeDetails(){document.getElementById("details").style.display="none"}
 
 function showImage(src){
 document.getElementById("previewImage").src=src;
 document.getElementById("imagePreview").style.display="flex";
 }
-
-function closeImage(){
-document.getElementById("imagePreview").style.display="none";
-}
+function closeImage(){document.getElementById("imagePreview").style.display="none"}
 
 function reviewOrder(){
-if(cart.length===0){
-alert("Please add a perfume first.");
-return;
-}
+if(cart.length===0){alert("Please add a perfume first.");return}
 let name=document.getElementById("customerName").value.trim();
 let phone=document.getElementById("customerPhone").value.trim();
 let city=document.getElementById("customerCity").value.trim();
 let address=document.getElementById("customerAddress").value.trim();
-
-if(!name||!phone||!city||!address){
-alert("Please fill all delivery details.");
-return;
-}
-
+if(!name||!phone||!city||!address){alert("Please fill all delivery details.");return}
 let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
 let products=cart.map(item=>item.name+" x "+item.quantity+" = Rs. "+item.price*item.quantity).join("<br>");
-
 document.getElementById("orderSummary").innerHTML=
 "<p style='text-align:left;line-height:2'>Name: "+escapeText(name)+
 "<br>Phone: "+escapeText(phone)+
 "<br>City: "+escapeText(city)+
 "<br>Products:<br>"+products+
 "<br><b>Total: Rs. "+total+"</b></p>";
-
 document.getElementById("confirmation").style.display="flex";
 }
 
@@ -314,39 +286,25 @@ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
 });
 }
 
-function closeConfirmation(){
-document.getElementById("confirmation").style.display="none";
-}
+function closeConfirmation(){document.getElementById("confirmation").style.display="none"}
 
 function sendOrder(){
-if(cart.length===0){
-alert("Please add a perfume first.");
-return;
-}
-
+if(cart.length===0){alert("Please add a perfume first.");return}
 let name=document.getElementById("customerName").value.trim();
 let phone=document.getElementById("customerPhone").value.trim();
 let city=document.getElementById("customerCity").value.trim();
 let address=document.getElementById("customerAddress").value.trim();
-
-if(!name||!phone||!city||!address){
-alert("Please fill all delivery details.");
-return;
-}
-
+if(!name||!phone||!city||!address){alert("Please fill all delivery details.");return}
 let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
 let products=cart.map(item=>item.name+" x "+item.quantity+" = Rs. "+item.price*item.quantity).join("\n");
-
 let message="MISK-AL-NOOR ORDER\nName: "+name+
 "\nPhone: "+phone+
 "\nCity: "+city+
 "\nAddress: "+address+
 "\nProducts:\n"+products+
 "\nTotal: Rs. "+total;
-
 window.open("https://wa.me/923262937925?text="+encodeURIComponent(message),"_blank");
 }
-
 </script>
 </body>
 </html>

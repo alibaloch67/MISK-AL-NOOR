@@ -1,111 +1,231 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
 <title>MISK-AL-NOOR | Luxury Perfumes</title>
 <style>
-:root{--gold:#d8b56a;--gold2:#f1d99b;--bg:#090909;--panel:#151515;--muted:#aaa;--line:#2b261c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f7f2e8;font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.topbar{background:#111;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:var(--gold2)}.topbar small{color:#bbb}.hero{min-height:390px;padding:80px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55)),radial-gradient(ellipse at 80% 40%,#57421f 0,#17120c 35%,#080808 75%)}.hero-content{max-width:650px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px}.hero h1{font:clamp(38px,6vw,68px) Georgia,serif;line-height:1.05;margin:15px 0}.hero p{color:#c9c2b5;line-height:1.7;max-width:520px}.btn{border:1px solid var(--gold);background:var(--gold);color:#111;padding:12px 19px;border-radius:3px;font-weight:bold;cursor:pointer;display:inline-block}.btn:hover{background:var(--gold2)}.btn-outline{background:transparent;color:var(--gold)}.section{padding:45px 5%;max-width:1400px;margin:auto}.section-head{text-align:center;margin-bottom:25px}.section-head h2{font:34px Georgia,serif;color:var(--gold2);margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0}.toolbar input,.toolbar select{background:#151515;color:#fff;border:1px solid #51452e;padding:12px 14px;border-radius:3px;min-width:190px}.category-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0 28px}.category-row button{background:#171717;color:#d7c9a9;border:1px solid #4c402a;padding:9px 17px;border-radius:30px;cursor:pointer}.category-row button.active,.category-row button:hover{background:var(--gold);color:#111}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.product{background:linear-gradient(145deg,#1a1a1a,#101010);border:1px solid #30291d;border-radius:7px;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-5px);border-color:var(--gold)}.photo-wrap{height:230px;background:radial-gradient(circle,#3b2e19,#14110d 70%);display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;overflow:hidden}.photo-wrap img{height:100%;max-width:48%;object-fit:contain}.photo-wrap img.single{max-width:100%}.photo-fallback{font:26px Georgia,serif;color:var(--gold2);text-align:center;letter-spacing:2px}.product-info{padding:16px}.tag{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.product h3{font:22px Georgia,serif;margin:8px 0}.price{color:var(--gold2);font-weight:bold;font-size:18px;margin:10px 0 14px}.product-actions{display:flex;gap:8px}.product-actions button{flex:1;padding:10px 7px;font-size:13px}.empty{grid-column:1/-1;text-align:center;color:#aaa;padding:40px}.about{background:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:45px 7%}.about h2{font:30px Georgia,serif;color:var(--gold2)}.about p{color:#bbb;max-width:700px;margin:0 auto;line-height:1.8}.footer{text-align:center;padding:28px;color:#999;font-size:13px}.cart-fab{position:fixed;right:20px;bottom:20px;z-index:10;border-radius:40px;box-shadow:0 5px 25px #000;padding:14px 19px}.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20;justify-content:flex-end}.overlay.open{display:flex}.cart-panel{width:min(440px,100%);height:100%;background:#121212;border-left:1px solid var(--gold);padding:22px;overflow:auto}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #403621;padding-bottom:14px}.cart-head h2{font:26px Georgia,serif;color:var(--gold2)}.close{background:none;border:0;color:white;font-size:28px;cursor:pointer}.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid #333}.cart-item small{display:block;color:#aaa;margin-top:5px}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button,.remove{background:#29251d;color:var(--gold2);border:1px solid #57472b;padding:4px 9px;cursor:pointer}.remove{color:#e8a0a0}.total{font-size:20px;color:var(--gold2);font-weight:bold;text-align:right;padding:18px 0}.checkout input,.checkout textarea{width:100%;margin:7px 0;background:#1d1d1d;border:1px solid #51452e;color:#fff;padding:12px;border-radius:3px}.checkout textarea{min-height:70px;resize:vertical}.checkout .btn{width:100%;margin-top:10px}.status{color:#aaa;text-align:center;font-size:13px;margin:10px}.wa-float{position:fixed;left:18px;bottom:20px;background:#177d45;color:white;border-radius:30px;padding:13px 16px;z-index:9;font-weight:bold}.loading{color:var(--gold2);text-align:center;padding:30px}.notice{color:#aaa;text-align:center;font-size:12px;margin-top:15px}
-@media(max-width:600px){.hero{padding:60px 7%;min-height:340px}.brand{font-size:20px}.section{padding:35px 4%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-wrap{height:170px}.product-info{padding:11px}.product h3{font-size:18px}.product-actions{flex-direction:column}.toolbar input,.toolbar select{width:100%}}
+:root{--gold:#d6b36a;--black:#090909;--cream:#f5efe4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b0b0b;color:white}
+header{background:#080808;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #604c28;position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;color:var(--gold);font-size:23px;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:13px}
+nav a:hover{color:var(--gold)}
+button{cursor:pointer}
+.cartbtn,.goldbtn{background:var(--gold);color:#111;border:0;padding:12px 19px;border-radius:4px;font-weight:bold}
+.hero{min-height:530px;padding:90px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 20%,#080808bb 60%,#08080855),url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1500') center/cover}
+.hero div{max-width:540px}
+.hero h1{font:48px Georgia;color:var(--gold);margin:18px 0}
+.hero p{line-height:1.8;color:#ddd;margin-bottom:25px}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font:34px Georgia;color:var(--gold);margin-bottom:10px}
+.heading p{color:#aaa}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.product{background:#171717;border:1px solid #3b3020;border-radius:7px;overflow:hidden;transition:.3s}
+.product:hover{transform:translateY(-5px);border-color:var(--gold)}
+.product img{width:100%;height:260px;object-fit:cover}
+.info{padding:18px}
+.info h3{font:21px Georgia;margin-bottom:9px}
+.info p{color:#aaa;font-size:13px;line-height:1.5;min-height:38px}
+.price{color:var(--gold);font-size:20px;font-weight:bold;margin:14px 0}
+.add{width:100%;padding:12px;background:var(--gold);border:0;font-weight:bold;border-radius:3px}
+.about{background:#151515;text-align:center;line-height:1.9;color:#ccc}
+.about h2{color:var(--gold);font:32px Georgia;margin-bottom:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:30px}
+.feature{padding:24px;border:1px solid #514128;border-radius:5px;color:var(--gold)}
+.contact{text-align:center;line-height:2}
+footer{padding:30px;text-align:center;background:#050505;color:#aaa;border-top:1px solid #604c28}
+footer span{color:var(--gold)}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20}
+.drawer{position:absolute;right:0;top:0;width:min(440px,100%);height:100%;overflow:auto;background:#151515;padding:25px}
+.close{float:right;background:none;color:white;border:0;font-size:27px}
+.drawer h2{color:var(--gold);margin:20px 0}
+.cartitem{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #444;padding:15px 0;gap:10px}
+.qty button{padding:5px 10px;background:var(--gold);border:0;margin:0 4px}
+.total{font-size:22px;color:var(--gold);margin:25px 0}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#252525;border:1px solid #555;color:white;border-radius:4px}
+textarea{height:80px}
+.checkout{width:100%;padding:15px;background:var(--gold);border:0;font-weight:bold;margin-top:12px}
+@media(max-width:650px){
+header{padding:15px 4%;flex-wrap:wrap;gap:12px}
+nav{order:3;width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+nav a{margin:3px;font-size:12px}
+.hero{min-height:450px;padding:55px 7%}
+.hero h1{font-size:36px}
+section{padding:50px 5%}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#home">MISK-AL-NOOR</a><small>Luxury in Every Drop</small><a href="#collection" class="btn btn-outline">Shop Collection</a></header>
-<section class="hero" id="home"><div class="hero-content"><div class="eyebrow">The Art of Fragrance</div><h1>Discover Your Signature Scent</h1><p>Explore an elegant collection of fragrances for every mood and every moment. Find the scent that feels uniquely yours.</p><a class="btn" href="#collection">Explore Collection</a></div></section>
-<main>
-<section class="section" id="collection"><div class="section-head"><h2>Our Luxury Collection</h2><p>Choose your favourite fragrance</p></div>
-<div class="toolbar"><input id="searchInput" type="search" placeholder="Search perfumes..." aria-label="Search perfumes"><select id="sortSelect" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option></select></div>
-<div class="category-row"><button class="active" data-category="All">All Perfumes</button><button data-category="Men">Men</button><button data-category="Women">Women</button></div>
-<div id="products" class="products"><div class="loading">Loading perfumes from our collection...</div></div><p id="loadStatus" class="notice">Product list updates from our catalogue.</p></section>
-<section class="about"><h2>Luxury in Every Drop</h2><p>MISK-AL-NOOR brings you a curated fragrance experience. Discover memorable scents and make every moment special.</p></section>
-</main>
-<footer class="footer">© <span id="year"></span> MISK-AL-NOOR. All rights reserved.</footer>
-<button class="btn cart-fab" id="openCart">Cart 🛒 <span id="cartCount">0</span></button>
-<a class="wa-float" href="https://wa.me/923126848654" target="_blank" rel="noopener">WhatsApp</a>
-<div class="overlay" id="cartOverlay"><aside class="cart-panel"><div class="cart-head"><h2>Your Shopping Cart</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div><div id="cartItems"></div><div class="total" id="cartTotal">Total: Rs. 0</div><div class="checkout"><h3>Delivery Details</h3><input id="customerName" placeholder="Your name" autocomplete="name"><input id="customerPhone" placeholder="Phone number" inputmode="tel"><textarea id="customerAddress" placeholder="Delivery address"></textarea><button class="btn" id="orderButton">Order on WhatsApp</button></div><p class="notice">Your order will open in WhatsApp for confirmation.</p></aside></div>
-<script>
-// Public, read-only Google Sheets CSV. Keep the Admin Web App private.
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRyujr8f7nsL5NmNvu8OArhVDPFgj4ljD2goFSY_Egs9paJTpW_riZAEH4OHAirsWaeZO0Q-lrVXOsA/pub?gid=0&single=true&output=csv';
-const WHATSAPP_NUMBER = '923126848654';
-let allProducts = [];
-let activeCategory = 'All';
-let cart = [];
 
-function parseCSV(text){
-  const rows=[];let row=[],cell='',quoted=false;
-  for(let i=0;i<text.length;i++){
-    const ch=text[i],next=text[i+1];
-    if(ch==='"'&&quoted&&next==='"'){cell+='"';i++;}
-    else if(ch==='"'){quoted=!quoted;}
-    else if(ch===','&&!quoted){row.push(cell);cell='';}
-    else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&next==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell='';}
-    else cell+=ch;
-  }
-  row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);
-  if(!rows.length)return [];
-  const headers=rows.shift().map(h=>h.trim().toLowerCase());
-  return rows.map(values=>{const obj={};headers.forEach((h,i)=>obj[h]=(values[i]||'').trim());return obj;});
-}
-function field(p,names){for(const n of names){const k=Object.keys(p).find(x=>x.toLowerCase()===n.toLowerCase());if(k)return p[k]||'';}return '';}
-function cleanImage(value){const v=(value||'').trim();if(!v||/^(filhal blank|filhaal blank|blank|n\/a)$/i.test(v))return '';return v;}
-function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK');}
-async function loadProducts(){
-  const box=document.getElementById('products');
-  try{
-    const response=await fetch(CSV_URL,{cache:'no-store'});if(!response.ok)throw new Error('Could not read catalogue');
-    const csv=await response.text();
-    const records=parseCSV(csv);
-    allProducts=records.map((p,i)=>({id:field(p,['id'])||String(i+1),name:field(p,['perfume name','perfume name ','product name','porduct','prefume name','perfume name'])||field(p,['name']),category:field(p,['category'])||'Unisex',price:Number(String(field(p,['price'])).replace(/[^0-9.]/g,''))||0,photo:cleanImage(field(p,['photo url','photo'])),boxPhoto:cleanImage(field(p,['box photo','box photo url']))})).filter(p=>p.name);
-    renderProducts();
-    document.getElementById('loadStatus').textContent=allProducts.length?`${allProducts.length} product(s) loaded from Google Sheets.`:'No products found. Add products in your private Admin Panel.';
-  }catch(error){box.innerHTML='<div class="empty">Products could not load right now. Please refresh the page or try again shortly.</div>';document.getElementById('loadStatus').textContent='Catalogue connection unavailable.';}
-}
+<header>
+<div class="logo">MISK-AL-NOOR</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#perfumes">Shop</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero" id="home">
+<div>
+<p style="color:#d6b36a;letter-spacing:4px">THE ART OF LUXURY</p>
+<h1>Luxury in Every Drop</h1>
+<p>Discover the beauty of unforgettable fragrances. Experience elegance, confidence and luxury with MISK-AL-NOOR.</p>
+<a href="#perfumes"><button class="goldbtn">Explore Collection</button></a>
+</div>
+</div>
+
+<section id="perfumes">
+<div class="heading">
+<h2>Our Luxury Collection</h2>
+<p>Find your signature fragrance.</p>
+</div>
+<div class="products" id="productList"></div>
+</section>
+
+<section class="about" id="about">
+<h2>About MISK-AL-NOOR</h2>
+<p>Welcome to MISK-AL-NOOR, your destination for beautiful and memorable fragrances. Our mission is to bring elegance, quality and luxury to every customer.</p>
+<div class="features">
+<div class="feature">✦ Luxury Collection</div>
+<div class="feature">✦ Easy Ordering</div>
+<div class="feature">✦ Customer Support</div>
+<div class="feature">✦ Elegant Fragrances</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="heading">
+<h2>Contact Us</h2>
+<p>We are here to help you.</p>
+</div>
+<p>Brand: MISK-AL-NOOR</p>
+<p>WhatsApp: +92 312 6848654</p>
+<button class="goldbtn" onclick="contactUs()">Chat on WhatsApp</button>
+</section>
+
+<footer>
+<p>© 2026 <span>MISK-AL-NOOR</span>. All Rights Reserved.</p>
+<p>Luxury in Every Drop.</p>
+</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+<div class="drawer">
+<button class="close" onclick="closeCart()">×</button>
+<h2>Your Shopping Cart 🛒</h2>
+<div id="cartItems"></div>
+<div class="total">Total: Rs. <span id="total">0</span></div>
+
+<h2>Customer Details</h2>
+<form id="orderForm">
+<input id="customerName" placeholder="Full Name" required>
+<input id="customerPhone" type="tel" placeholder="Mobile Number" required>
+<textarea id="customerAddress" placeholder="Complete Delivery Address" required></textarea>
+<textarea id="customerNote" placeholder="Additional Note (Optional)"></textarea>
+<button class="checkout" type="submit">PLACE ORDER ON WHATSAPP</button>
+</form>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Royal Oud",price:1800,desc:"A rich and elegant oud fragrance.",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
+{id:2,name:"Golden Musk",price:1500,desc:"A warm and sophisticated scent.",img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+{id:3,name:"Luxury Rose",price:1700,desc:"A beautiful floral fragrance.",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+{id:4,name:"Black Intense",price:2000,desc:"A bold and memorable fragrance.",img:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
+{id:5,name:"Oud Al Noor",price:2200,desc:"An elegant fragrance for special moments.",img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"},
+{id:6,name:"Arabian Essence",price:1900,desc:"Inspired by timeless Arabian luxury.",img:"https://images.unsplash.com/photo-1595535373192-fc8935bacd89?w=600"}
+];
+
+let cart=JSON.parse(localStorage.getItem("miskCart")||"[]");
+
+function save(){localStorage.setItem("miskCart",JSON.stringify(cart));renderCart()}
+
 function renderProducts(){
-  const search=document.getElementById('searchInput').value.toLowerCase().trim();
-  let list=allProducts.filter(p=>(activeCategory==='All'||p.category.toLowerCase()===activeCategory.toLowerCase())&&p.name.toLowerCase().includes(search));
-  const sort=document.getElementById('sortSelect').value;
-  if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
-  const box=document.getElementById('products');
-  if(!list.length){box.innerHTML='<div class="empty">No perfumes found in this category.</div>';return;}
-  box.innerHTML=list.map(p=>{
-    const imgs=[p.photo,p.boxPhoto].filter(Boolean);
-    const imageHTML=imgs.length?imgs.map((src,i)=>`<img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${i?'gift box':'perfume bottle'}" onerror="this.style.display='none'" class="${imgs.length===1?'single':''}">`).join(''):`<div class="photo-fallback">MISK<br>AL-NOOR</div>`;
-    return `<article class="product"><div class="photo-wrap">${imageHTML}</div><div class="product-info"><div class="tag">${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div><div class="product-actions"><button class="btn" onclick="addToCart('${escapeAttr(p.id)}')">Add to Cart</button><button class="btn btn-outline" onclick="quickOrder('${escapeAttr(p.id)}')">Order</button></div></div></article>`;
-  }).join('');
+document.getElementById("productList").innerHTML=products.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<div class="info">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">Rs. ${p.price.toLocaleString("en-PK")}</div>
+<button class="add" onclick="addCart(${p.id})">ADD TO CART</button>
+</div>
+</div>`).join("");
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function escapeAttr(s){return escapeHTML(s).replace(/`/g,'&#96;');}
-function addToCart(id){const p=allProducts.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();document.getElementById('cartOverlay').classList.add('open');}
-function quickOrder(id){addToCart(id);}
-function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<1)cart=cart.filter(x=>x.id!==id);updateCart();}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
-function updateCart(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-  const list=document.getElementById('cartItems');
-  if(!cart.length)list.innerHTML='<p class="empty">Your cart is empty.</p>';
-  else list.innerHTML=cart.map(x=>`<div class="cart-item"><div><strong>${escapeHTML(x.name)}</strong><small>${money(x.price)} each</small><div class="qty"><button onclick="changeQty('${escapeAttr(x.id)}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${escapeAttr(x.id)}',1)">+</button></div></div><div><strong>${money(x.price*x.qty)}</strong><br><button class="remove" onclick="removeItem('${escapeAttr(x.id)}')">Remove</button></div></div>`).join('');
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('cartTotal').textContent='Total: '+money(total);
+
+function addCart(id){
+let item=cart.find(x=>x.id===id);
+if(item)item.qty++;
+else cart.push({id,qty:1});
+save();
+alert("Product added to your cart!");
 }
-function sendOrder(){
-  if(!cart.length){alert('Your cart is empty.');return;}
-  const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim();
-  if(!name||!phone||!address){alert('Please enter your name, phone number and delivery address.');return;}
-  const lines=cart.map(x=>`${x.name} x ${x.qty} = ${money(x.price*x.qty)}`).join('\n');
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const message=`MISK-AL-NOOR Order\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n${lines}\n\nTotal: ${money(total)}`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,'_blank','noopener');
+
+function renderCart(){
+let count=cart.reduce((s,x)=>s+x.qty,0);
+document.getElementById("count").textContent=count;
+let total=0;
+document.getElementById("cartItems").innerHTML=cart.map(item=>{
+let p=products.find(x=>x.id===item.id);
+if(!p)return "";
+total+=p.price*item.qty;
+return `<div class="cartitem">
+<div><b>${p.name}</b><br>Rs. ${p.price.toLocaleString("en-PK")}<br>
+<div class="qty">
+<button onclick="changeQty(${p.id},-1)">−</button>${item.qty}
+<button onclick="changeQty(${p.id},1)">+</button>
+</div></div>
+<button onclick="removeItem(${p.id})" style="background:#933;color:white;border:0;padding:8px">Remove</button>
+</div>`;
+}).join("")||"<p>Your cart is empty.</p>";
+document.getElementById("total").textContent=total.toLocaleString("en-PK");
 }
-document.getElementById('searchInput').addEventListener('input',renderProducts);
-document.getElementById('sortSelect').addEventListener('change',renderProducts);
-document.querySelectorAll('.category-row button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.category-row button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeCategory=btn.dataset.category;renderProducts();}));
-document.getElementById('openCart').addEventListener('click',()=>document.getElementById('cartOverlay').classList.add('open'));
-document.getElementById('closeCart').addEventListener('click',()=>document.getElementById('cartOverlay').classList.remove('open'));
-document.getElementById('cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')e.currentTarget.classList.remove('open');});
-document.getElementById('orderButton').addEventListener('click',sendOrder);
-document.getElementById('year').textContent=new Date().getFullYear();
-updateCart();loadProducts();
+
+function changeQty(id,n){
+let item=cart.find(x=>x.id===id);
+if(item){item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);}
+save();
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();}
+function openCart(){document.getElementById("cartOverlay").style.display="block";}
+function closeCart(){document.getElementById("cartOverlay").style.display="none";}
+
+function contactUs(){
+window.open("https://wa.me/923126848654?text="+encodeURIComponent("Assalamualaikum MISK-AL-NOOR, I want to know more about your perfumes."),"_blank");
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(cart.length===0){alert("Please add a product to your cart first.");return;}
+
+let name=document.getElementById("customerName").value.trim();
+let phone=document.getElementById("customerPhone").value.trim();
+let address=document.getElementById("customerAddress").value.trim();
+let note=document.getElementById("customerNote").value.trim();
+
+if(!name||!phone||!address)return;
+
+let total=0;
+let lines=cart.map(item=>{
+let p=products.find(x=>x.id===item.id);
+total+=p.price*item.qty;
+return `${p.name} x ${item.qty} = Rs. ${p.price*item.qty}`;
+});
+
+let message=`NEW ORDER - MISK-AL-NOOR\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nORDER DETAILS:\n${lines.join("\n")}\n\nTOTAL: Rs. ${total}\n\nNote: ${note||"None"}\n\nPlease confirm my order.`;
+
+window.open("https://wa.me/923126848654?text="+encodeURIComponent(message),"_blank");
+});
+
+renderProducts();
+renderCart();
 </script>
 </body>
 </html>

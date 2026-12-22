@@ -4,290 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>MISK-AL-NOOR | Luxury Perfumes</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#080706;color:#f5d477;
+ font-family:Georgia,serif;
 }
-
-html {
-  scroll-behavior: smooth;
+header{
+ background:#090806;border-bottom:2px solid #bd9134;
+ padding:20px;text-align:center;
+ position:sticky;top:0;z-index:10;
 }
-
-body {
-  background: #080808;
-  color: #d4af37;
-  font-family: Arial, sans-serif;
+.logo{font-size:30px;letter-spacing:4px}
+.tagline{color:#ddd;font-size:13px;margin-top:6px}
+nav{margin-top:16px}
+nav a{
+ color:#fff;text-decoration:none;
+ margin:0 12px;font-size:14px;
 }
-
-header {
-  padding: 22px;
-  text-align: center;
-  border-bottom: 1px solid #d4af37;
-  background: #080808;
+nav a:hover{color:#e9bd51}
+.hero{
+ min-height:390px;padding:55px 20px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;
+ background:radial-gradient(ellipse,#39270c,#080706 70%);
+ border-bottom:1px solid #bd9134;
 }
-
-header h1 {
-  letter-spacing: 4px;
-  font-size: 30px;
+.hero h2{
+ font-size:clamp(35px,6vw,65px);
+ color:#f3c65b;margin-bottom:20px;
+ text-shadow:0 0 22px #bd9134;
 }
-
-header p {
-  color: #ddd;
-  margin-top: 8px;
+.hero p{color:#eee;font-size:17px;margin-bottom:28px}
+.btn{
+ display:inline-block;background:linear-gradient(120deg,#ffe18a,#c18a20);
+ color:#100c04;padding:13px 24px;
+ border:0;border-radius:6px;
+ font-weight:bold;text-decoration:none;
+ cursor:pointer;transition:.3s;
 }
-
-nav {
-  margin-top: 20px;
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 18px #c99b35}
+.features{
+ display:flex;justify-content:space-around;
+ flex-wrap:wrap;gap:20px;padding:22px;
+ border-bottom:1px solid #bd9134;
+ color:#eee;text-align:center;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-  transition: color .3s;
+.collection{padding:55px 18px;text-align:center}
+.section-title{font-size:34px;color:#edc35c;margin-bottom:10px}
+.subtitle{color:#ccc}
+.products{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:25px;margin-top:35px;
 }
-
-nav a:hover {
-  color: #d4af37;
+.product{
+ width:290px;background:linear-gradient(145deg,#20190d,#0d0b08);
+ border:1px solid #c79b3d;border-radius:12px;
+ padding:20px;transition:.35s;
 }
-
-.hero {
-  min-height: 440px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 15px;
-  background:
-    radial-gradient(circle at center, #33250a, #080808 70%);
+.product:hover{
+ transform:translateY(-9px);
+ box-shadow:0 0 25px #98702288;
 }
-
-.hero h2 {
-  font-size: 45px;
-  color: #e7c75a;
-  margin-bottom: 18px;
-  text-shadow: 0 0 20px #d4af37;
+.bottle{
+ height:205px;overflow:hidden;
+ border-radius:8px;margin-bottom:17px;
 }
-
-.hero p {
-  color: #ddd;
-  font-size: 17px;
-  margin-bottom: 28px;
+.bottle img{
+ width:100%;height:100%;object-fit:contain;
+ transition:.4s;cursor:zoom-in;
 }
-
-.btn {
-  display: inline-block;
-  background: #d4af37;
-  color: #080808;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  transition: .3s;
+.product:hover img{transform:scale(1.1)}
+.product h3{font-size:25px;margin:10px}
+.product p{color:#ddd;margin:12px 0}
+.price{font-size:23px;color:#f4cd69!important;font-weight:bold}
+.quantity{
+ width:70px;padding:9px;background:#17130c;
+ color:white;border:1px solid #c79b3d;border-radius:5px;
+ margin:8px;
 }
-
-.btn:hover {
-  background: #ffe17b;
-  transform: scale(1.05);
+.cart,.delivery{
+ width:90%;max-width:650px;margin:35px auto;
+ padding:28px;text-align:center;
+ background:#17130c;border:1px solid #c79b3d;
+ border-radius:12px;
 }
-
-.collection {
-  padding: 55px 15px;
-  text-align: center;
+.cart h2,.delivery h2{margin-bottom:20px}
+.cart-item{
+ display:flex;justify-content:space-between;
+ gap:10px;color:white;padding:12px 0;
+ border-bottom:1px solid #554526;
 }
-
-.collection h2,
-.cart h2,
-.delivery h2,
-.about h2 {
-  margin-bottom: 20px;
-  color: #e7c75a;
+.remove-btn{
+ background:#852d25;color:white;border:0;
+ padding:7px;border-radius:5px;cursor:pointer;
 }
-
-.products {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 35px;
+.delivery input,.delivery textarea{
+ width:100%;padding:13px;margin:10px 0;
+ background:#090806;color:white;
+ border:1px solid #bd9134;border-radius:5px;
+ font-size:15px;
 }
-
-.product {
-  width: 270px;
-  padding: 22px;
-  background: #171717;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  transition: transform .4s, box-shadow .4s;
+.delivery textarea{min-height:90px}
+.about{text-align:center;padding:50px 20px;color:#ddd;line-height:2}
+.about h2{color:#edc35c;font-size:30px}
+footer{
+ border-top:1px solid #bd9134;padding:25px;
+ text-align:center;color:#c7a95e;
 }
-
-.product:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 28px rgba(212,175,55,.5);
+#imagePreview{
+ display:none;position:fixed;inset:0;
+ z-index:99;background:#000e;
+ align-items:center;justify-content:center;
+ cursor:pointer;
 }
-
-.bottle {
-  overflow: hidden;
-  margin-bottom: 18px;
-}
-
-.bottle img {
-  width: 100%;
-  height: 190px;
-  object-fit: contain;
-  cursor: zoom-in;
-  transition: transform .4s;
-}
-
-.product:hover .bottle img {
-  transform: scale(1.08);
-}
-
-.product h3 {
-  margin-bottom: 12px;
-}
-
-.product p {
-  color: #ddd;
-  margin: 12px 0;
-}
-
-.price {
-  font-size: 21px;
-  font-weight: bold;
-  color: white !important;
-}
-
-.quantity {
-  width: 75px;
-  padding: 9px;
-  margin: 10px;
-  background: #222;
-  color: white;
-  border: 1px solid #d4af37;
-  border-radius: 5px;
-}
-
-.cart,
-.delivery {
-  width: 90%;
-  max-width: 600px;
-  margin: 35px auto;
-  padding: 28px;
-  text-align: center;
-  background: #171717;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-
-.cart p {
-  color: white;
-  margin: 15px 0;
-  line-height: 1.7;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  color: white;
-  padding: 12px 0;
-  border-bottom: 1px solid #444;
-}
-
-.remove-btn {
-  background: #8b2424;
-  color: white;
-  border: none;
-  padding: 7px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.delivery input,
-.delivery textarea {
-  width: 100%;
-  display: block;
-  padding: 13px;
-  margin: 13px 0;
-  background: #222;
-  color: white;
-  border: 1px solid #d4af37;
-  border-radius: 5px;
-  font-size: 15px;
-}
-
-.delivery textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.about {
-  text-align: center;
-  padding: 55px 20px;
-  color: #ddd;
-  line-height: 1.9;
-}
-
-footer {
-  text-align: center;
-  padding: 28px;
-  border-top: 1px solid #d4af37;
-  color: #aaa;
-}
-
-#imagePreview {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0,0,0,.95);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-#imagePreview img {
-  max-width: 85%;
-  max-height: 85%;
-  object-fit: contain;
-}
-
-.close-preview {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: white;
-  font-size: 42px;
-}
-
-@media(max-width: 600px) {
-  header h1 {
-    font-size: 23px;
-  }
-
-  nav a {
-    display: inline-block;
-    margin: 7px;
-  }
-
-  .hero h2 {
-    font-size: 30px;
-  }
-
-  .product {
-    width: 100%;
-    max-width: 330px;
-  }
+#previewImage{max-width:90%;max-height:85%}
+.close-preview{position:absolute;right:25px;top:15px;font-size:40px;color:white}
+@media(max-width:600px){
+ .logo{font-size:22px}
+ nav a{display:inline-block;margin:8px 5px}
+ .product{width:100%;max-width:340px}
+ .hero{min-height:320px}
+ .cart-item{font-size:13px}
 }
 </style>
 </head>
@@ -295,235 +137,171 @@ footer {
 <body>
 
 <header>
-  <h1>♛ MISK-AL-NOOR</h1>
-  <p>Fragrance Beyond Elegance</p>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#perfumes">Perfumes</a>
-    <a href="#cart">Cart</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+ <div class="logo">♛ MISK-AL-NOOR</div>
+ <div class="tagline">FRAGRANCE BEYOND ELEGANCE</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#perfumes">Perfumes</a>
+  <a href="#cart">Cart</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
 </header>
 
 <section class="hero" id="home">
-  <h2>Luxury in Every Drop</h2>
-  <p>Discover the beauty of unforgettable fragrances.</p>
-  <a href="#perfumes" class="btn">Explore Collection</a>
+ <h2>Luxury in Every Drop</h2>
+ <p>Discover the beauty of unforgettable fragrances.</p>
+ <a href="#perfumes" class="btn">Explore Collection →</a>
 </section>
 
+<div class="features">
+ <div>♢ Premium Quality<br><small>Luxury fragrances</small></div>
+ <div>✧ Elegant Collection<br><small>Made to impress</small></div>
+ <div>✓ Easy Ordering<br><small>WhatsApp support</small></div>
+</div>
+
 <section class="collection" id="perfumes">
-  <h2>Our Luxury Collection</h2>
-  <p>Find your signature fragrance.</p>
+ <h2 class="section-title">Our Luxury Collection</h2>
+ <p class="subtitle">Find your signature fragrance.</p>
 
-  <div class="products">
+ <div class="products">
 
-    <div class="product">
-      <div class="bottle">
-       <img src="misk-royal.png" alt="Misk Royal">
-        alt="Misk Royal">
-      </div>
-      <h3>Misk Royal</h3>
-      <p>Elegant Luxury Fragrance</p>
-      <p class="price">Rs. 1,500</p>
-      <input class="quantity" id="qty-misk"
-      type="number" value="1" min="1" max="20">
-      <br>
-      <button class="btn"
-      onclick="addCart('Misk Royal',1500,'qty-misk')">
-      Add to Cart</button>
-    </div>
-
-    <div class="product">
-      <div class="bottle">
-        <img src="noor-oud.png"
-        alt="Noor Oud">
-      </div>
-      <h3>Noor Oud</h3>
-      <p>Rich Oud Inspired Fragrance</p>
-      <p class="price">Rs. 2,000</p>
-      <input class="quantity" id="qty-noor"
-      type="number" value="1" min="1" max="20">
-      <br>
-      <button class="btn"
-      onclick="addCart('Noor Oud',2000,'qty-noor')">
-      Add to Cart</button>
-    </div>
-
-    <div class="product">
-      <div class="bottle">
-        <img src="golden-musk.png"
-        alt="Golden Musk">
-      </div>
-      <h3>Golden Musk</h3>
-      <p>Classic Musk Fragrance</p>
-      <p class="price">Rs. 1,800</p>
-      <input class="quantity" id="qty-golden"
-      type="number" value="1" min="1" max="20">
-      <br>
-      <button class="btn"
-      onclick="addCart('Golden Musk',1800,'qty-golden')">
-      Add to Cart</button>
-    </div>
-
+  <div class="product">
+   <div class="bottle">
+    <img src="misk-royal.png" alt="Misk Royal"
+    onclick="showImage(this.src)">
+   </div>
+   <h3>Misk Royal</h3>
+   <p>Elegant Luxury Fragrance</p>
+   <p class="price">Rs. 1,500</p>
+   <input class="quantity" id="qty-misk" type="number" value="1" min="1" max="20">
+   <br>
+   <button class="btn" onclick="addCart('Misk Royal',1500,'qty-misk')">Add to Cart</button>
   </div>
+
+  <div class="product">
+   <div class="bottle">
+    <img src="noor-oud.png" alt="Noor Oud"
+    onclick="showImage(this.src)">
+   </div>
+   <h3>Noor Oud</h3>
+   <p>Rich Oud Inspired Fragrance</p>
+   <p class="price">Rs. 2,000</p>
+   <input class="quantity" id="qty-noor" type="number" value="1" min="1" max="20">
+   <br>
+   <button class="btn" onclick="addCart('Noor Oud',2000,'qty-noor')">Add to Cart</button>
+  </div>
+
+  <div class="product">
+   <div class="bottle">
+    <img src="golden-musk.png" alt="Golden Musk"
+    onclick="showImage(this.src)">
+   </div>
+   <h3>Golden Musk</h3>
+   <p>Classic Musk Fragrance</p>
+   <p class="price">Rs. 1,800</p>
+   <input class="quantity" id="qty-golden" type="number" value="1" min="1" max="20">
+   <br>
+   <button class="btn" onclick="addCart('Golden Musk',1800,'qty-golden')">Add to Cart</button>
+  </div>
+
+ </div>
 </section>
 
 <section class="cart" id="cart">
-  <h2>Shopping Cart</h2>
-  <div id="cartItems">Your cart is empty.</div>
-  <p id="total">Total: Rs. 0</p>
-</section>
-
-<section class="delivery" id="contact">
-  <h2>Delivery Details</h2>
-
-  <input id="customerName" placeholder="Full Name">
-  <input id="customerPhone" placeholder="Mobile Number">
-  <input id="customerCity" placeholder="City">
-  <textarea id="customerAddress"
-  placeholder="Complete Delivery Address"></textarea>
-
-  <button class="btn" onclick="sendOrder()">
-    Order on WhatsApp
-  </button>
-
-  <p style="color:#aaa;margin-top:18px;">
-    Cash on Delivery: Demo only. Confirm delivery arrangements
-    before accepting real orders.
-  </p>
+ <h2>♛ Shopping Cart</h2>
+ <div id="cartItems">Your cart is empty.</div>
+ <p id="total" style="margin-top:20px;color:white;font-size:21px">Total: Rs. 0</p>
 </section>
 
 <section class="about" id="about">
-  <h2>About MISK-AL-NOOR</h2>
-  <p>We believe every fragrance tells a story.</p>
-  <p>Our mission is to bring elegance into every moment.</p>
-  <p>Fragrance Beyond Elegance.</p>
+ <h2>♛ About MISK-AL-NOOR</h2>
+ <p>We believe every fragrance tells a story.</p>
+ <p>Our mission is to bring elegance into every moment.</p>
+ <p><strong>Fragrance Beyond Elegance.</strong></p>
+</section>
+
+<section class="delivery" id="contact">
+ <h2>Delivery Details</h2>
+ <input id="customerName" placeholder="Full Name">
+ <input id="customerPhone" placeholder="Mobile Number">
+ <input id="customerCity" placeholder="City">
+ <textarea id="customerAddress" placeholder="Complete Delivery Address"></textarea>
+ <button class="btn" onclick="sendOrder()">Order on WhatsApp</button>
+ <p style="color:#aaa;margin-top:15px">
+ Cash on Delivery: Demo only. Confirm delivery arrangements before accepting real orders.
+ </p>
 </section>
 
 <footer>
-  <p>© 2026 MISK-AL-NOOR. All Rights Reserved.</p>
-  <p>Luxury Perfume Collection</p>
+ <p>© 2026 MISK-AL-NOOR. All Rights Reserved.</p>
+ <p>Luxury Perfume Collection</p>
 </footer>
 
 <div id="imagePreview" onclick="closePreview()">
-  <span class="close-preview">&times;</span>
-  <img id="previewImage" src="" alt="Perfume Preview">
+ <span class="close-preview">&times;</span>
+ <img id="previewImage" alt="Perfume Preview">
 </div>
 
 <script>
-let cart = [];
+let cart=[];
 
-function addCart(name, price, inputId) {
-  let quantity = Number(document.getElementById(inputId).value);
-
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-    alert("Please select quantity from 1 to 20.");
-    return;
-  }
-
-  let existing = cart.find(item => item.name === name);
-
-  if (existing) {
-    existing.quantity += quantity;
-  } else {
-    cart.push({name, price, quantity});
-  }
-
-  updateCart();
+function addCart(name,price,inputId){
+ let quantity=Number(document.getElementById(inputId).value);
+ if(!Number.isInteger(quantity)||quantity<1||quantity>20){
+  alert("Please select quantity from 1 to 20.");
+  return;
+ }
+ let existing=cart.find(item=>item.name===name);
+ if(existing) existing.quantity+=quantity;
+ else cart.push({name,price,quantity});
+ updateCart();
 }
 
-function updateCart() {
-  let container = document.getElementById("cartItems");
-
-  if (cart.length === 0) {
-    container.innerHTML = "Your cart is empty.";
-  } else {
-    container.innerHTML = "";
-
-    cart.forEach((item, index) => {
-      let row = document.createElement("div");
-      row.className = "cart-item";
-
-      let details = document.createElement("span");
-      details.textContent =
-        item.name + " x " + item.quantity +
-        " = Rs. " + (item.price * item.quantity);
-
-      let remove = document.createElement("button");
-      remove.className = "remove-btn";
-      remove.textContent = "Remove";
-      remove.onclick = function() {
-        cart.splice(index, 1);
-        updateCart();
-      };
-
-      row.appendChild(details);
-      row.appendChild(remove);
-      container.appendChild(row);
-    });
-  }
-
-  let total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById("total").innerText =
-    "Total: Rs. " + total;
+function updateCart(){
+ let container=document.getElementById("cartItems");
+ container.innerHTML="";
+ if(cart.length===0){
+  container.textContent="Your cart is empty.";
+ }
+ cart.forEach((item,index)=>{
+  let row=document.createElement("div");
+  row.className="cart-item";
+  let details=document.createElement("span");
+  details.textContent=item.name+" x "+item.quantity+" = Rs. "+item.price*item.quantity;
+  let remove=document.createElement("button");
+  remove.className="remove-btn";
+  remove.textContent="Remove";
+  remove.onclick=()=>{cart.splice(index,1);updateCart()};
+  row.append(details,remove);
+  container.appendChild(row);
+ });
+ let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ document.getElementById("total").textContent="Total: Rs. "+total;
 }
 
-function sendOrder() {
-  if (cart.length === 0) {
-    alert("Please add a perfume to your cart first.");
-    return;
-  }
-
-  let name = document.getElementById("customerName").value.trim();
-  let phone = document.getElementById("customerPhone").value.trim();
-  let city = document.getElementById("customerCity").value.trim();
-  let address = document.getElementById("customerAddress").value.trim();
-
-  if (!name || !phone || !city || !address) {
-    alert("Please fill all delivery details.");
-    return;
-  }
-
-  let total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  let products = cart.map(item =>
-    item.name + " x " + item.quantity +
-    " = Rs. " + (item.price * item.quantity)
-  ).join("\n");
-
-  let message =
-    "MISK-AL-NOOR ORDER\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "City: " + city + "\n" +
-    "Address: " + address + "\n" +
-    "Products:\n" + products + "\n" +
-    "Total: Rs. " + total;
-
-  let url = "https://wa.me/923262937925?text=" +
-    encodeURIComponent(message);
-
-  window.open(url, "_blank");
+function sendOrder(){
+ if(cart.length===0){alert("Please add a perfume first.");return;}
+ let name=document.getElementById("customerName").value.trim();
+ let phone=document.getElementById("customerPhone").value.trim();
+ let city=document.getElementById("customerCity").value.trim();
+ let address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!city||!address){
+  alert("Please fill all delivery details.");return;
+ }
+ let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ let products=cart.map(item=>item.name+" x "+item.quantity+" = Rs. "+item.price*item.quantity).join("\n");
+ let message="MISK-AL-NOOR ORDER\nName: "+name+"\nPhone: "+phone+"\nCity: "+city+"\nAddress: "+address+"\nProducts:\n"+products+"\nTotal: Rs. "+total;
+ window.open("https://wa.me/923262937925?text="+encodeURIComponent(message),"_blank");
 }
 
-document.querySelectorAll(".bottle img").forEach(function(img) {
-  img.onclick = function() {
-    document.getElementById("previewImage").src = img.src;
-    document.getElementById("imagePreview").style.display = "flex";
-  };
-});
-
-function closePreview() {
-  document.getElementById("imagePreview").style.display = "none";
+function showImage(src){
+ document.getElementById("previewImage").src=src;
+ document.getElementById("imagePreview").style.display="flex";
+}
+function closePreview(){
+ document.getElementById("imagePreview").style.display="none";
 }
 </script>
-
 </body>
 </html>
